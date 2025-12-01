@@ -6,3 +6,6 @@
 *.webp binary
 *.woff binary
 *.woff2 binary
+# исключить сборку и вендор из подсчёта языков
+build/**        linguist-generated=true
+source/js/vendor/** linguist-vendored=true
