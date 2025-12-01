@@ -1,5 +1,7 @@
 "use strict";
 
+var isDev = process.argv.includes('--dev');
+var gulpIf = require("gulp-if");
 var gulp = require("gulp");
 var plumber = require("gulp-plumber");
 var sourcemap = require("gulp-sourcemaps");
@@ -20,12 +22,12 @@ var concat = require("gulp-concat");
 gulp.task("css", function () {
   return gulp.src("source/sass/style.scss")
     .pipe(plumber())
-    .pipe(sourcemap.init())
+    .pipe(gulpIf(isDev, sourcemap.init()))
     .pipe(sass({ silenceDeprecations: ['legacy-js-api'] }))
-    .pipe(postcss([ autoprefixer() ]))
-    .pipe(csso())
+    .pipe(postcss([autoprefixer()]))
+    .pipe(gulpIf(!isDev, csso()))
     .pipe(rename("style.min.css"))
-    .pipe(sourcemap.write("."))
+    .pipe(gulpIf(isDev, sourcemap.write(".")))
     .pipe(gulp.dest("build/css"))
     .pipe(server.stream());
 });

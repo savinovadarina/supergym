@@ -26,13 +26,15 @@
     "posthtml-include": "^1.7.4",
     "sass": "^1.81.0",
     "stylelint": "^16.11.0",
+    "gulp-if": "^3.0.0",
     "stylelint-config-htmlacademy": "^4.0.0"
   },
   "scripts": {
     "editorconfig": "editorconfig-cli",
     "stylelint": "stylelint \"source/sass/**/*.scss\" --syntax scss",
     "test": "npm run editorconfig && npm run stylelint && eslint source/js/",
-    "build": "gulp build",
+    "dev": "node --no-deprecation ./node_modules/.bin/gulp build --dev && node --no-deprecation ./node_modules/.bin/gulp server",
+    "build": "node --no-deprecation ./node_modules/.bin/gulp build",
     "start": "node --no-deprecation ./node_modules/.bin/gulp start",
     "webp": "gulp webp",
     "sprite": "gulp sprite"
